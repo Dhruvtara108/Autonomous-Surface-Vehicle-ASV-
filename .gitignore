@@ -1,0 +1,14 @@
+# Arduino / PlatformIO build output
+.pio/
+build/
+.cache/
+
+# IDE and operating-system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local logs and temporary files
+*.log
+*.tmp
