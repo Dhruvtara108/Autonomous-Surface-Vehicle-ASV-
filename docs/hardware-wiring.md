@@ -38,12 +38,21 @@ The current firmware is one-way: leave UNO D3 (SoftwareSerial TX) disconnected. 
 
 ESP32 GPIOs are not 5 V tolerant. Never connect UNO 5 V logic directly to an ESP32 GPIO.
 
+## Pre-power verification
+
+With all supplies disconnected:
+
+- [ ] Confirm motor polarity and identify each motor output pair.
+- [ ] Check that no loose strands can bridge adjacent terminals.
+- [ ] Verify ENA/ENB jumper configuration matches the intended PWM wiring.
+- [ ] Confirm ESP32 TX2 goes to UNO D2, not to a 5 V-tolerant assumption on the ESP32.
+- [ ] Confirm the grounds are connected.
+- [ ] Check battery polarity and measure its output voltage.
+- [ ] Confirm the motor driver's voltage and current limits against motor stall current.
+- [ ] Confirm a physical motor-power disconnect is accessible.
+
 ## Power and first power-up
 
-- Keep motor power disconnected while checking signal wiring.
-- Use a regulated supply suitable for each board; do not feed an unregulated battery directly into the ESP32.
-- Verify polarity and voltage with a multimeter before connecting.
-- Secure the rover so its wheels are lifted off the ground for the first motor test.
-- Add a physical power disconnect that can remove motor power immediately.
+Keep motor power disconnected while checking signal wiring. Use regulated supplies suitable for each board; do not feed an unregulated battery directly into the ESP32. Secure the rover so its wheels are lifted off the ground for the first motor test.
 
 Motor current can reset boards or damage wiring if the supply is undersized. Choose the driver and battery based on the motors' stall current, not only their no-load current.
